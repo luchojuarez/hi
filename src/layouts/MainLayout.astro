@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  title: string;
+  description: string;
+};
+
+const { title, description } = Astro.props as Props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="256x256" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+    <script is:inline>
+      const storedTheme = localStorage.getItem("theme");
+      const storedEffects = localStorage.getItem("effects");
+      const prefersLightExplicitly = window.matchMedia("(prefers-color-scheme: light)").matches;
+      const shouldUseDark = storedTheme ? storedTheme === "dark" : !prefersLightExplicitly;
+      const effectsEnabled = shouldUseDark && storedEffects !== "off";
+      document.documentElement.classList.toggle("dark", shouldUseDark);
+      document.documentElement.classList.toggle("effects-off", !effectsEnabled);
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <slot />
+  </body>
+</html>

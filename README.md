@@ -1,43 +1,81 @@
-# Astro Starter Kit: Minimal
+# Astro Portfolio (Static + TypeScript + Tailwind)
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Production-ready, single-page developer portfolio built with Astro and TailwindCSS.  
+The site is fully static and compatible with GitHub Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
-/
+.
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── public/
+│   ├── favicon.ico
+│   └── favicon.svg
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/
+│   │   ├── ExperienceItem.astro
+│   │   ├── Footer.astro
+│   │   ├── Header.astro
+│   │   ├── ProjectCard.astro
+│   │   └── SectionWrapper.astro
+│   ├── data/
+│   │   ├── experience.ts
+│   │   ├── profile.ts
+│   │   ├── projects.ts
+│   │   └── skills.ts
+│   ├── layouts/
+│   │   └── MainLayout.astro
+│   ├── pages/
+│   │   └── index.astro
+│   ├── styles/
+│   │   └── global.css
+│   └── types/
+│       └── portfolio.ts
+├── astro.config.mjs
+├── package.json
+└── tsconfig.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Data Editing
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Update portfolio content in:
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `src/data/profile.ts`
+- `src/data/experience.ts`
+- `src/data/projects.ts`
+- `src/data/skills.ts`
 
-## 🧞 Commands
+All data is fully typed via `src/types/portfolio.ts`.
 
-All commands are run from the root of the project, from a terminal:
+## Local Development
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```bash
+npm install
+npm run dev
+```
 
-## 👀 Want to learn more?
+Open `http://localhost:4321`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+Build output is generated in `dist/`.
+
+## GitHub Pages Deployment
+
+1. Push this project to GitHub.
+2. In repository settings, enable **Pages** and set source to **GitHub Actions**.
+3. Edit `astro.config.mjs` and set:
+   - `site: "https://YOUR_GITHUB_USERNAME.github.io"`
+4. Push to `main`.
+5. The workflow at `.github/workflows/deploy.yml` builds and deploys `dist/`.
+
+### Optional base path behavior
+
+The config automatically sets `base` from `GITHUB_REPOSITORY` during GitHub Actions builds, which supports project pages (for example `/my-portfolio`).

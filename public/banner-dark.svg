@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" role="img" aria-labelledby="title desc">
+  <title id="title">Luciano Juarez banner logo dark mode</title>
+  <desc id="desc">Transparent SVG logo with LJ monogram and Juarez text for dark backgrounds.</desc>
+
+  <!-- Monogram -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 30v120h92" stroke="#C7CDD3" stroke-width="18" />
+    <path d="M166 36h-44v78c0 23 17 36 37 36h8c20 0 37-13 37-36V84" stroke="#C7CDD3" stroke-width="18" />
+    <path d="M112 36v86c0 32 23 50 51 50h18" stroke="#D9DEE3" stroke-width="11" />
+    <path d="M214 60l18-10 18 10-18 10z" fill="#56E1DF" stroke="#40C9C7" stroke-width="4" />
+    <path d="M232 50v20" stroke="#3CBAB8" stroke-width="4" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="270" y="116" fill="#E2E8F0" font-size="86" font-weight="700" font-family="Inter, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" letter-spacing="0.5">
+    Juarez
+  </text>
+</svg>

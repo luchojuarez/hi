@@ -1,0 +1,58 @@
+<canvas id="hex-grid-canvas" aria-hidden="true"></canvas>
+
+<script type="module">
+  import Grid1Background from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.16/build/backgrounds/grid1.cdn.min.js";
+
+  const canvas = document.getElementById("hex-grid-canvas");
+
+  if (canvas instanceof HTMLCanvasElement) {
+    const root = document.documentElement;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let initialized = false;
+
+    const initBackground = () => {
+      if (initialized || prefersReducedMotion) return;
+      initialized = true;
+      const bg = Grid1Background(canvas);
+      bg.grid.setColors([0x0f172a, 0x075985, 0x0e7490]);
+      bg.grid.light1.color.set(0x22d3ee);
+      bg.grid.light1.intensity = 102.5;
+      bg.grid.light2.color.set(0x7dd3fc);
+      bg.grid.light2.intensity = 40;
+      return bg;
+    };
+
+    const setCanvasEnabled = (enabled) => {
+      if (prefersReducedMotion) {
+        canvas.style.display = "none";
+        return;
+      }
+      canvas.style.display = enabled ? "block" : "none";
+      if (enabled) initBackground();
+    };
+
+    setCanvasEnabled(!root.classList.contains("effects-off"));
+
+    window.addEventListener("effects-toggle", (event) => {
+      const enabled = Boolean(event.detail?.enabled);
+      setCanvasEnabled(enabled);
+    });
+  }
+</script>
+
+<style>
+  #hex-grid-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce), print {
+    #hex-grid-canvas {
+      display: none;
+    }
+  }
+</style>
