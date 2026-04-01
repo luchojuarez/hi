@@ -31,6 +31,19 @@ export type Project = {
   demoUrl?: string;
 };
 
+/** Featured side project with banner image; add entries in `src/data/sideProjects.ts`. */
+export type SideProject = {
+  title: string;
+  /** Short pitch (~280 chars); one “tweet” of context. */
+  summary: string;
+  /** Path under `public/`, e.g. `side-projects/foo.png`. */
+  bannerImage: string;
+  githubUrl: string;
+  /** Hosted app URL when there is one; omit for repo-only projects. */
+  demoUrl?: string;
+  tech?: string[];
+};
+
 export type SkillGroup = {
   group: string;
   items: string[];

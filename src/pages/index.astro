@@ -4,10 +4,12 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import NeonGridTrail from "../components/NeonGridTrail.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import SideProjectCard from "../components/SideProjectCard.astro";
 import SectionWrapper from "../components/SectionWrapper.astro";
 import { experience } from "../data/experience";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
+import { sideProjects } from "../data/sideProjects";
 import { skills } from "../data/skills";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
@@ -62,6 +64,18 @@ import MainLayout from "../layouts/MainLayout.astro";
             loading="lazy"
           />
         )}
+      </div>
+    </SectionWrapper>
+
+    <SectionWrapper
+      id="side-projects"
+      title="Side projects"
+      subtitle="Personal experiments and demos—each with a live link when available."
+    >
+      <div class="grid gap-8">
+        {sideProjects.map((project) => (
+          <SideProjectCard project={project} />
+        ))}
       </div>
     </SectionWrapper>
 
