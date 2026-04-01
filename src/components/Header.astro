@@ -15,44 +15,60 @@ const navItems: NavItem[] = [
 
 <header class="print:hidden sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur dark:border-slate-700/70 dark:bg-slate-900/90">
   <nav
-    class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8"
+    class="relative mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8"
     aria-label="Main navigation"
   >
     <a href="#about" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">{Astro.props.name}</a>
-    <ul class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 sm:gap-3">
-      {navItems.map((item) => (
+    <button
+      id="nav-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded border border-slate-300 px-3 py-2 text-lg leading-none text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-slate-600 md:hidden"
+      aria-controls="nav-menu-panel"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      <span id="nav-menu-icon-open" aria-hidden="true">☰</span>
+      <span id="nav-menu-icon-close" class="hidden" aria-hidden="true">✕</span>
+    </button>
+    <div
+      id="nav-menu-panel"
+      class="absolute left-0 right-0 top-full z-50 hidden max-h-[min(70vh,calc(100dvh-4rem))] flex-col gap-4 overflow-y-auto border-b border-slate-200/90 bg-white/95 px-4 py-4 shadow-lg backdrop-blur dark:border-slate-700/90 dark:bg-slate-900/95 md:static md:ml-auto md:flex md:max-h-none md:w-auto md:flex-row md:items-center md:gap-0 md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+    >
+      <ul class="flex flex-col gap-1 text-sm text-slate-700 dark:text-slate-300 md:flex-row md:flex-wrap md:items-center md:gap-3">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-menu-link block rounded px-2 py-2 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 md:inline-block md:py-1 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:ring-slate-600"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
         <li>
-          <a
-            href={item.href}
-            class="rounded px-2 py-1 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:ring-slate-600"
+          <button
+            id="theme-toggle"
+            type="button"
+            class="w-full rounded border border-slate-300 px-2 py-2 text-left text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 md:w-auto md:py-1 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-slate-600"
+            aria-label="Toggle theme"
+            aria-pressed="true"
           >
-            {item.label}
-          </a>
+            Light mode
+          </button>
         </li>
-      ))}
-      <li>
-        <button
-          id="theme-toggle"
-          type="button"
-          class="rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-slate-600"
-          aria-label="Toggle theme"
-          aria-pressed="true"
-        >
-          Light mode
-        </button>
-      </li>
-      <li>
-        <button
-          id="effects-toggle"
-          type="button"
-          class="rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-slate-600"
-          aria-label="Toggle background effects"
-          aria-pressed="true"
-        >
-          Effects on
-        </button>
-      </li>
-    </ul>
+        <li>
+          <button
+            id="effects-toggle"
+            type="button"
+            class="w-full rounded border border-slate-300 px-2 py-2 text-left text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 md:w-auto md:py-1 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-slate-600"
+            aria-label="Toggle background effects"
+            aria-pressed="true"
+          >
+            Effects on
+          </button>
+        </li>
+      </ul>
+    </div>
   </nav>
 </header>
 
@@ -105,4 +121,56 @@ const navItems: NavItem[] = [
   applyEffectsState();
   syncThemeButton();
   syncEffectsButton();
+
+  const navMenuToggle = document.getElementById("nav-menu-toggle");
+  const navMenuPanel = document.getElementById("nav-menu-panel");
+  const navMenuIconOpen = document.getElementById("nav-menu-icon-open");
+  const navMenuIconClose = document.getElementById("nav-menu-icon-close");
+  const mqDesktop = window.matchMedia("(min-width: 768px)");
+
+  const setMobileMenuOpen = (open: boolean) => {
+    if (!navMenuPanel || !navMenuToggle) return;
+    if (mqDesktop.matches) {
+      navMenuPanel.classList.remove("hidden", "flex");
+      navMenuToggle.setAttribute("aria-expanded", "false");
+      navMenuToggle.setAttribute("aria-label", "Open menu");
+      navMenuIconOpen?.classList.remove("hidden");
+      navMenuIconClose?.classList.add("hidden");
+      return;
+    }
+    navMenuPanel.classList.toggle("hidden", !open);
+    navMenuPanel.classList.toggle("flex", open);
+    navMenuToggle.setAttribute("aria-expanded", String(open));
+    navMenuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    navMenuIconOpen?.classList.toggle("hidden", open);
+    navMenuIconClose?.classList.toggle("hidden", !open);
+  };
+
+  navMenuToggle?.addEventListener("click", () => {
+    const open = navMenuPanel?.classList.contains("hidden") ?? true;
+    setMobileMenuOpen(open);
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>("a.nav-menu-link").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenuOpen(false));
+  });
+
+  mqDesktop.addEventListener("change", (e) => {
+    if (e.matches) {
+      setMobileMenuOpen(false);
+    } else {
+      navMenuPanel?.classList.add("hidden");
+      navMenuPanel?.classList.remove("flex");
+      navMenuToggle?.setAttribute("aria-expanded", "false");
+      navMenuToggle?.setAttribute("aria-label", "Open menu");
+      navMenuIconOpen?.classList.remove("hidden");
+      navMenuIconClose?.classList.add("hidden");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenuPanel && !navMenuPanel.classList.contains("hidden") && !mqDesktop.matches) {
+      setMobileMenuOpen(false);
+    }
+  });
 </script>
