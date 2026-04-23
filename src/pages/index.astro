@@ -68,6 +68,14 @@ import { publicUrl } from "../utils/publicUrl";
       </div>
     </SectionWrapper>
 
+    <SectionWrapper id="experience" title="Experience" className="-mt-2 sm:-mt-3">
+      <div class="space-y-6 sm:space-y-7">
+        {experience.map((item) => (
+          <ExperienceItem item={item} />
+        ))}
+      </div>
+    </SectionWrapper>
+
     <SectionWrapper
       id="side-projects"
       title="Side projects"
@@ -84,14 +92,6 @@ import { publicUrl } from "../utils/publicUrl";
       <div class="grid gap-4 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard project={project} />
-        ))}
-      </div>
-    </SectionWrapper>
-
-    <SectionWrapper id="experience" title="Experience">
-      <div class="space-y-8">
-        {experience.map((item) => (
-          <ExperienceItem item={item} />
         ))}
       </div>
     </SectionWrapper>
