@@ -3,11 +3,19 @@ import type { Experience } from "../types/portfolio";
 export const experience: Experience[] = [
   {
     role: "Ingeniero de software",
+    company: "R2 Capital",
+    companyImageUrl: "companies/r2_logo.png",
+    period: "abril de 2026 - presente",
+    description:
+      "Remote, Argentina.",
+  },
+  {
+    role: "Ingeniero de software",
     company: "PedidosYa",
     companyImageUrl: "companies/pedidosya_logo.jpeg",
     period: "abril de 2022 - diciembre de 2025",
     description:
-      "Provincia de Buenos Aires, Argentina.",
+      "Remote, Argentina.",
   },
   {
     role: "Ingeniero SR",
