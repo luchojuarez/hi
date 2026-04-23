@@ -1,15 +1,12 @@
 ---
 import type { Experience } from "../types/portfolio";
+import { publicUrl } from "../utils/publicUrl";
 
 type Props = {
   item: Experience;
 };
 
 const { item } = Astro.props as Props;
-
-/** Resolves `public/` paths for GitHub Pages `base` (e.g. `/repo/`). */
-const publicUrl = (path: string) =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 const logoSrc = item.companyImageUrl ? publicUrl(item.companyImageUrl) : null;
 ---
 

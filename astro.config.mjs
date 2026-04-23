@@ -9,7 +9,8 @@ const isPagesBuild = process.env.GITHUB_ACTIONS === 'true';
 export default defineConfig({
   output: 'static',
   site: 'https://YOUR_GITHUB_USERNAME.github.io',
-  base: isPagesBuild && repository ? `/${repository}` : '/',
+  // Trailing slash required so `import.meta.env.BASE_URL` + `companies/x` is not `/repocompanies/x`.
+  base: isPagesBuild && repository ? `/${repository}/` : '/',
   vite: {
     plugins: [tailwindcss()]
   }

@@ -1,5 +1,6 @@
 ---
 import type { SideProject } from "../types/portfolio";
+import { publicUrl } from "../utils/publicUrl";
 
 type Props = {
   project: SideProject;
@@ -7,6 +8,7 @@ type Props = {
 
 const { project } = Astro.props as Props;
 const primaryHref = project.demoUrl ?? project.githubUrl;
+const bannerSrc = publicUrl(project.bannerImage);
 ---
 
 <article
@@ -20,7 +22,7 @@ const primaryHref = project.demoUrl ?? project.githubUrl;
   >
     <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
       <img
-        src={project.bannerImage}
+        src={bannerSrc}
         alt={`Screenshot: ${project.title}`}
         class="h-full w-full object-cover object-top"
         loading="lazy"

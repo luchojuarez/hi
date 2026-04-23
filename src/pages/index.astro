@@ -12,6 +12,7 @@ import { projects } from "../data/projects";
 import { sideProjects } from "../data/sideProjects";
 import { skills } from "../data/skills";
 import MainLayout from "../layouts/MainLayout.astro";
+import { publicUrl } from "../utils/publicUrl";
 ---
 
 <MainLayout title={`${profile.name} | Portfolio`} description={profile.summary}>
@@ -23,13 +24,13 @@ import MainLayout from "../layouts/MainLayout.astro";
       <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
         <div>
           <img
-            src="banner.svg"
+            src={publicUrl("banner.svg")}
             alt={`${profile.name} banner logo`}
             class="mb-5 h-auto w-full max-w-[30rem] print:hidden dark:hidden"
             loading="eager"
           />
           <img
-            src="banner-dark.svg"
+            src={publicUrl("banner-dark.svg")}
             alt={`${profile.name} banner logo dark mode`}
             class="mb-5 hidden h-auto w-full max-w-[30rem] print:hidden dark:block"
             loading="eager"
@@ -58,7 +59,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 
         {profile.imageUrl && (
           <img
-            src={profile.imageUrl}
+            src={publicUrl(profile.imageUrl)}
             alt={`${profile.name} profile portrait`}
             class="h-28 w-28 rounded-2xl object-cover shadow-sm ring-1 ring-slate-200 sm:h-36 sm:w-36 print:hidden dark:ring-slate-700"
             loading="lazy"
