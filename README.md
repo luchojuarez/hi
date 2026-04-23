@@ -70,7 +70,7 @@ Build output is generated in `dist/`.
 ## GitHub Pages Deployment
 
 1. Push this project to GitHub.
-2. In repository settings, enable **Pages** and set source to **GitHub Actions**.
+2. In repository settings, enable **Pages** and set **Build and deployment** source to **GitHub Actions** (not “Deploy from a branch”). If the Pages log shows **Build with Jekyll**, the source is still branch-based; switch it to **GitHub Actions** so the workflow in `.github/workflows/deploy.yml` can publish the `dist/` artifact.
 3. Edit `astro.config.mjs` and set:
    - `site: "https://YOUR_GITHUB_USERNAME.github.io"`
 4. Push to `main`.
